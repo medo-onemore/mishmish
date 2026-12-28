@@ -1801,6 +1801,7 @@ var TG = (function () {
 
   // ================================================================ جودة تلقائية
   var qCooldown = 0, qUpTimer = 0, qSteppedDown = false, qWindowT = 0, qWindowFrames = 0, qWindowFps = 0;
+  var shadowTick = 0;
 
   function setPixelRatio() {
     var dpr = window.devicePixelRatio || 1;
@@ -1924,6 +1925,12 @@ var TG = (function () {
       var gl = gate.userData.glow;
       gl.material.opacity = gateOpen ? 0.95 : 0.6;
       gl.scale.setScalar(gateOpen ? 4.2 + Math.sin(clock * 3) * 0.25 : 3.2);
+    }
+
+    // في الجودة المتوسطة بنحدّث خريطة الظل كل إطار تاني (توفير)
+    if (renderer.shadowMap.enabled && !renderer.shadowMap.autoUpdate) {
+      shadowTick++;
+      renderer.shadowMap.needsUpdate = (shadowTick & 1) === 0;
     }
 
     renderer.render(scene, camera);

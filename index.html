@@ -280,6 +280,7 @@ p.hint b{color:#ffe082;font-weight:800}
   var cam = { yaw: START.yaw, pitch: 0.28, dist: 5.2, off: 0, tx: START.x, ty: 0, tz: START.z };
   var clock = 0, lastT = 0, acc = 0, toastT = 0;
   var fpsVal = 0, fpsFrames = 0, fpsT0 = 0, slowT = 0, prLevel = 0;
+  var NO_ADAPT = /[?&](hq|noadapt)=1/.test(location.search);   // ?hq=1 يثبت الدقة
 
   // ---------------------------------------------------------------- السماء
   function buildSky() {
@@ -1249,7 +1250,7 @@ p.hint b{color:#ffe082;font-weight:800}
       fpsVal = Math.round(fpsFrames * 1000 / (now - fpsT0));
       fpsFrames = 0; fpsT0 = now;
       // دقة البكسل بتقل لو الموبايل تعبان
-      if (mode === 'play') {
+      if (mode === 'play' && !NO_ADAPT) {
         if (fpsVal < 42 && prLevel < 1) { prLevel = 1; setPixelRatio(); }
         else if (fpsVal < 30 && prLevel < 2) { prLevel = 2; setPixelRatio(); }
       }
@@ -1308,7 +1309,7 @@ p.hint b{color:#ffe082;font-weight:800}
     camera.aspect = aspect;
     camera.fov = aspect < 0.75 ? 64 : (aspect < 1.05 ? 60 : 56);
     camera.updateProjectionMatrix();
-    var base = aspect < 0.75 ? 5.9 : 5.2;
+    var base = aspect < 0.75 ? 5.35 : 5.2;
     if (!cam.userZoom) cam.dist = base;
   }
 

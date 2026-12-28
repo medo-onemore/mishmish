@@ -403,7 +403,7 @@ var TG = (function () {
         var soft = fbm(u, v, 3, 3, 21);
         var t = hair * 0.40 + fine * 0.22 + soft * 0.38;
         var col = mixc([208, 118, 34], [238, 160, 70], t);
-        col = mixc(col, [200, 112, 32], Math.max(0, 0.30 - soft) * 0.14);
+        col = mixc(col, [204, 116, 34], Math.max(0, 0.26 - soft) * 0.07);
         out[0] = col[0]; out[1] = col[1]; out[2] = col[2];
         h[i] = t * 0.6 + fine * 0.4;
       });
@@ -566,7 +566,7 @@ var TG = (function () {
 
   function mats() {
     // فرو القط
-    MAT.fur = std('fur', { size: 256, rough: 0.8, env: 0.3, ns: 0.6, rx: 3, ry: 2 });
+    MAT.fur = std('fur', { size: 256, rough: 0.82, env: 0.3, ns: 0.35, rx: 3, ry: 2 });
     MAT.furDark = std('fur', { size: 256, rough: 0.8, color: 0xc98f56, env: 0.3, ns: 0.55, rx: 3, ry: 2 });
     MAT.cream = plain(0xf7e7c8, { rough: 0.72, env: 0.3 });
     MAT.pink = plain(0xf08c9c, { rough: 0.55, env: 0.35 });
